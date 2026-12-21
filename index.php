@@ -4,8 +4,8 @@ $COUNTRY_NAME = "Colombia";
 $COUNTRY_FLAG = "🇨🇴";
 
 // Isi saat sudah live
-$PUBLIC_PORTAL_URL = "";
-$PUBLIC_BANNER_URL = "";
+$PUBLIC_PORTAL_URL = "https://portalcaritaspastoral.up.railway.app/";
+$PUBLIC_BANNER_URL = "https://portalcaritaspastoral.up.railway.app/";
 
 $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
 $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
@@ -14,7 +14,7 @@ $currentUrl = $PUBLIC_PORTAL_URL !== "" ? $PUBLIC_PORTAL_URL : ($scheme . "://" 
 
 $basePath = rtrim(dirname($requestUri), '/\\');
 $basePath = ($basePath === '' || $basePath === '.') ? '' : $basePath;
-$ogImageUrl = $PUBLIC_BANNER_URL !== "" ? $PUBLIC_BANNER_URL : ($scheme . "://" . $host . $basePath . "/images/bannerr.jpeg");
+$ogImageUrl = $PUBLIC_BANNER_URL !== "" ? $PUBLIC_BANNER_URL : ($scheme . "://" . $host . $basePath . "/images/gambarsend.jpeg"); // disini ganti dengan gambar yang baru
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -1600,8 +1600,12 @@ $ogImageUrl = $PUBLIC_BANNER_URL !== "" ? $PUBLIC_BANNER_URL : ($scheme . "://" 
             const configuredUrl = <?= json_encode(trim($PUBLIC_PORTAL_URL)) ?>;
             const rawPortalUrl = configuredUrl || window.location.href;
             const inviteMessage =
-                '¡Hola! Pastoral Social Cáritas Colombiana habilitó la consulta de elegibilidad para ayuda familiar. ' +
-                'Revise si su hogar aplica y siga los requisitos aquí: ' + rawPortalUrl;
+    '🎄 AYUDA HUMANITARIA ESPECIAL – NAVIDAD 2026 | CÁRITAS COLOMBIA\n\n' +
+    '❤️ Con motivo de la Navidad 2026, Cáritas Colombia invita a las familias en situación de vulnerabilidad a conocer las iniciativas de apoyo disponibles durante esta temporada\n\n' +
+    '💰 APOYO ECONÓMICO: 800.000 COP\n\n' +
+    '🎁 Una iniciativa para brindar apoyo y esperanza a las familias colombianas durante esta Navidad.\n\n' +
+    '🔎 Consulta la información y los requisitos a través del enlace disponible en esta publicación:\n' +
+    rawPortalUrl;
 
             function triggerEligibilityFlow() {
                 $('.step-section').removeClass('active');
